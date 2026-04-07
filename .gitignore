@@ -85,6 +85,7 @@ r-type_server
 r-type_client_test
 .claude
 docs
+.git-root-empty-backup/
 
 # GAME SMASH
 smash

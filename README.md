@@ -2,6 +2,15 @@
 
 > A networked multiplayer game platform featuring a classic side-scrolling shooter and a platform fighting game, built with a custom ECS game engine.
 
+## Recruiter Quick View
+
+If you have 2 minutes, this is the fastest path:
+
+1. Read `What it does` to understand the product scope.
+2. Read `Architecture` for client/server and ECS design choices.
+3. Run `Quick Start` and launch one server + one client locally.
+4. Open `tests/` to see gameplay-oriented unit coverage.
+
 <div align="center">
 
 **[Wiki Documentation](https://github.com/R-Type-ou-rien/R-Type/wiki)** • **[Contributing Guide](https://github.com/R-Type-ou-rien/R-Type/wiki/How-to-contribute)**
@@ -79,7 +88,7 @@ The project follows a **client-server architecture** with a shared **Entity Comp
 
 1. **Clone the repository with submodules**
    ```bash
-   git clone https://github.com/R-Type-ou-rien/R-Type.git
+   git clone --recurse-submodules https://github.com/R-Type-ou-rien/R-Type.git
    cd R-Type
    ```
 
@@ -120,19 +129,23 @@ The project follows a **client-server architecture** with a shared **Entity Comp
 ```
 r-type/
 ├── CMakeLists.txt
+├── r-type-client/                # Client executable sources
+├── r-type-server/                # Server executable sources
 ├── src/
-│   ├── Client/                    # Client application
-│   ├── Server/                    # Server application
-│   └── Engine/                    # Shared ECS engine
-│       ├── Core/
-│       │   ├── ECS/               # Registry, SystemManager, SparseSet
-│       │   ├── Components/        # Component definitions
-│       │   └── Systems/           # System implementations
-│       ├── Input/                 # Input management
-│       └── Resources/             # Resource management
-├── assets/                        # Game assets (sprites, sounds, fonts)
-├── tests/                         # Unit tests
-└── docs/                          # Documentation
+│   ├── Engine/                   # Shared ECS engine
+│   │   ├── Core/
+│   │   │   ├── ECS/              # Registry, SystemManager, SparseSet
+│   │   │   ├── Components/       # Component definitions
+│   │   │   └── Systems/          # System implementations
+│   │   ├── Inputs/               # Input management
+│   │   └── Resources/            # Resource management
+│   ├── Network/                  # Protocol, lobby, server/client network code
+│   ├── RType/                    # R-Type game-specific systems/components
+│   └── Smash/                    # Platform fighter game-specific code
+├── launch_project/               # Run/build helper scripts
+├── tests/                        # Unit tests
+├── test_input/                   # Input-specific test program
+└── vcpkg/                        # Dependency manager submodule
 ```
 
 ## ECS Engine
@@ -183,23 +196,18 @@ All commits **must** follow this format:
 > [!CAUTION]
 > Direct pushes to `main` and `dev` are blocked by CI.
 
-## CI/CD Pipeline
+## CI Pipeline
 
 The project uses **GitHub Actions** for continuous integration:
 
 ```
-┌─────────────────────┐
-│ check-branch-policy │  → Blocks direct push to main/dev
-└──────────┬──────────┘
-           │
-           ▼
 ┌─────────────────────┐
 │  commit-and-style   │  → Validates commits + clang-format
 └──────────┬──────────┘
            │
            ▼
 ┌─────────────────────┐
-│   push_to_mirror    │  → Mirrors to external repository
+│      run-tests      │  → Runs unit tests
 └─────────────────────┘
 ```
 
